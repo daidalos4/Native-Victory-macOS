@@ -296,6 +296,13 @@ pub fn run(
              point victory at the whole game folder"
         );
     }
+    // The title's hang watchdog (VICTORY_HANG_WATCHDOG=off): on unless asked.
+    if victory_loader::watchdog::wanted(std::env::var(victory_loader::watchdog::SWITCH).ok().as_deref()) {
+        match victory_loader::watchdog::patch(image.base() as u64) {
+            Ok(()) => println!("hang watchdog  off: no thread is timed out"),
+            Err(why) => println!("hang watchdog  not turned off: {why}"),
+        }
+    }
     if !execute {
         println!("not executing (pass --execute to start the title)");
         return Ok(0);
